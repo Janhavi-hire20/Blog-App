@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+</head>
+
+<body>
+    <div class="w-full h-full bg-zinc-900 p-10 text-white">
+        <h1 class="text-white text-5xl text-center">Welcome to Blogging App</h1>
+
+        <a class="text-blue-500  " href="/create">create blog</a>
+
+
+        <h1 class="text-3xl tracking-tighter mb-3">All Blogs</h1>
+        <div class="users flex gap-10 flex-wrap">
+            <% blogs.forEach(function(blog){ %>
+                <div class="user w-72 p-4 bg-zinc-800 rounded-lg">
+                    <div class="w-full h-52 rounded-lg bg-pink-500 overflow-hidden">
+                        <img class="w-full h-full object-cover " src="<%= blog.image %>">
+                    </div>
+                    <h3 class="text-xl mt-3 tracking-tighter">
+                        <%= blog.bname %>
+                    </h3>
+                    <!-- Blog Content (Restrict to 50 words) -->
+                    <h5 class="text-zinc-500">
+                        <% let words=blog.blog.split(' '); %>
+                        <%= words.slice(0, 20).join(' ') %>...
+                        <a class="text-blue-200" href="/post/<%= blog._id%>">Read More</a>
+                    </h5>
+                    <div class="flex gap-3 mt-10">
+                        <a class="text-zinc-200" href="/edit/<%= blog._id%>">Edit Blog</a>
+                        <a class="text-red-200" href="/delete/<%= blog._id%>">Delete Blog</a>
+
+                    </div>
+                </div>
+                <%}) %>
+        </div>
+    </div>
+    </div>
+
+
+</body>
+
+</html>
